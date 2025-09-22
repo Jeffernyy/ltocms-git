@@ -1,22 +1,22 @@
-import passport from "passport";
-import { Strategy as GoogleStrategy } from "passport-google-oauth20";
-import { Strategy as FacebookStrategy } from "passport-facebook";
-import User from "../models/User";
-import { OAuthProvider, UserRole } from "../types";
+import passport from 'passport';
+import { Strategy as GoogleStrategy } from 'passport-google-oauth20';
+import { Strategy as FacebookStrategy } from 'passport-facebook';
+import User from '../models/User';
+import { OAuthProvider, UserRole } from '../types';
 
 // Initialize OAuth strategies only if credentials are provided
-console.log("Initializing Passport OAuth strategies...");
+console.log('Initializing Passport OAuth strategies...');
 console.log(
-  "Google Client ID:",
-  process.env.GOOGLE_CLIENT_ID ? "✓ Present" : "✗ Missing"
+  'Google Client ID:',
+  process.env.GOOGLE_CLIENT_ID ? '✓ Present' : '✗ Missing'
 );
 console.log(
-  "Google Client Secret:",
-  process.env.GOOGLE_CLIENT_SECRET ? "✓ Present" : "✗ Missing"
+  'Google Client Secret:',
+  process.env.GOOGLE_CLIENT_SECRET ? '✓ Present' : '✗ Missing'
 );
 
 if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
-  console.log("✓ Initializing Google OAuth strategy");
+  console.log('✓ Initializing Google OAuth strategy');
   // Google OAuth Strategy
   passport.use(
     new GoogleStrategy(
@@ -24,16 +24,16 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
         clientID: process.env.GOOGLE_CLIENT_ID,
         clientSecret: process.env.GOOGLE_CLIENT_SECRET,
         callbackURL:
-          process.env.NODE_ENV === "production"
-            ? "/api/auth/google/callback"
-            : "http://localhost:5000/api/auth/google/callback",
+          process.env.NODE_ENV === 'production'
+            ? '/api/auth/google/callback'
+            : 'http://localhost:5000/api/auth/google/callback',
       },
       async (accessToken, refreshToken, profile, done) => {
         try {
           // Check if user already exists with this Google ID
           let user = await User.findOne({
             $or: [
-              { "providerData.googleId": profile.id },
+              { 'providerData.googleId': profile.id },
               { email: profile.emails?.[0]?.value },
             ],
           });
@@ -56,9 +56,9 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
 
           // Create new user
           const newUser = await User.create({
-            firstName: profile.name?.givenName || "Unknown",
-            lastName: profile.name?.familyName || "User",
-            email: profile.emails?.[0]?.value || "",
+            firstName: profile.name?.givenName || 'Unknown',
+            lastName: profile.name?.familyName || 'User',
+            email: profile.emails?.[0]?.value || '',
             provider: OAuthProvider.GOOGLE,
             providerId: profile.id,
             providerData: {
@@ -79,20 +79,20 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
     )
   );
 } else {
-  console.log("✗ Google OAuth strategy not initialized - missing credentials");
+  console.log('✗ Google OAuth strategy not initialized - missing credentials');
 }
 
 console.log(
-  "Facebook App ID:",
-  process.env.FACEBOOK_APP_ID ? "✓ Present" : "✗ Missing"
+  'Facebook App ID:',
+  process.env.FACEBOOK_APP_ID ? '✓ Present' : '✗ Missing'
 );
 console.log(
-  "Facebook App Secret:",
-  process.env.FACEBOOK_APP_SECRET ? "✓ Present" : "✗ Missing"
+  'Facebook App Secret:',
+  process.env.FACEBOOK_APP_SECRET ? '✓ Present' : '✗ Missing'
 );
 
 if (process.env.FACEBOOK_APP_ID && process.env.FACEBOOK_APP_SECRET) {
-  console.log("✓ Initializing Facebook OAuth strategy");
+  console.log('✓ Initializing Facebook OAuth strategy');
   // Facebook OAuth Strategy
   passport.use(
     new FacebookStrategy(
@@ -100,22 +100,22 @@ if (process.env.FACEBOOK_APP_ID && process.env.FACEBOOK_APP_SECRET) {
         clientID: process.env.FACEBOOK_APP_ID,
         clientSecret: process.env.FACEBOOK_APP_SECRET,
         callbackURL:
-          process.env.NODE_ENV === "production"
-            ? "/api/auth/facebook/callback"
-            : "http://localhost:5000/api/auth/facebook/callback",
+          process.env.NODE_ENV === 'production'
+            ? '/api/auth/facebook/callback'
+            : 'http://localhost:5000/api/auth/facebook/callback',
         profileFields: [
-          "id",
-          "emails",
-          "name",
-          "picture.type(large)",
-          "displayName",
+          'id',
+          'emails',
+          'name',
+          'picture.type(large)',
+          'displayName',
         ],
         enableProof: true,
       },
       async (accessToken, refreshToken, profile, done) => {
         try {
           console.log(
-            "Facebook OAuth Profile:",
+            'Facebook OAuth Profile:',
             JSON.stringify(profile, null, 2)
           );
 
@@ -125,7 +125,7 @@ if (process.env.FACEBOOK_APP_ID && process.env.FACEBOOK_APP_SECRET) {
           // Check if user already exists with this Facebook ID or email
           let user = await User.findOne({
             $or: [
-              { "providerData.facebookId": profile.id },
+              { 'providerData.facebookId': profile.id },
               ...(email ? [{ email: email }] : []),
             ],
           });
@@ -156,12 +156,12 @@ if (process.env.FACEBOOK_APP_ID && process.env.FACEBOOK_APP_SECRET) {
           const newUser = await User.create({
             firstName:
               profile.name?.givenName ||
-              profile.displayName?.split(" ")[0] ||
-              "Facebook",
+              profile.displayName?.split(' ')[0] ||
+              'Facebook',
             lastName:
               profile.name?.familyName ||
-              profile.displayName?.split(" ").slice(1).join(" ") ||
-              "User",
+              profile.displayName?.split(' ').slice(1).join(' ') ||
+              'User',
             email: fallbackEmail,
             provider: OAuthProvider.FACEBOOK,
             providerId: profile.id,
@@ -176,7 +176,7 @@ if (process.env.FACEBOOK_APP_ID && process.env.FACEBOOK_APP_SECRET) {
 
           return done(null, newUser);
         } catch (error) {
-          console.error("Facebook OAuth Error:", error);
+          console.error('Facebook OAuth Error:', error);
           return done(error, undefined);
         }
       }
@@ -184,11 +184,11 @@ if (process.env.FACEBOOK_APP_ID && process.env.FACEBOOK_APP_SECRET) {
   );
 } else {
   console.log(
-    "✗ Facebook OAuth strategy not initialized - missing credentials"
+    '✗ Facebook OAuth strategy not initialized - missing credentials'
   );
 }
 
-console.log("Passport OAuth initialization complete");
+console.log('Passport OAuth initialization complete');
 
 // Serialize user for session
 passport.serializeUser((user: any, done) => {

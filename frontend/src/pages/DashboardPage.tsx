@@ -1,6 +1,7 @@
 import React from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { UserRole } from "@/types";
+import { formatPesoWhole } from "@/utils/currency";
 import {
   TruckIcon,
   DocumentTextIcon,
@@ -18,7 +19,7 @@ const DashboardPage: React.FC = () => {
     availableVehicles: 42,
     activeLeases: 89,
     totalPayments: 1247,
-    monthlyRevenue: 125000,
+    monthlyRevenue: 7000000, // ~125k USD to PHP
     overduePayments: 12,
   };
 
@@ -55,7 +56,7 @@ const DashboardPage: React.FC = () => {
           },
           {
             name: "Monthly Revenue",
-            value: `$${stats.monthlyRevenue.toLocaleString()}`,
+            value: formatPesoWhole(stats.monthlyRevenue),
             icon: ChartBarIcon,
             color: "bg-yellow-500",
           },
@@ -77,7 +78,7 @@ const DashboardPage: React.FC = () => {
           },
           {
             name: "Monthly Revenue",
-            value: `$${stats.monthlyRevenue.toLocaleString()}`,
+            value: formatPesoWhole(stats.monthlyRevenue),
             icon: ChartBarIcon,
             color: "bg-yellow-500",
           },
@@ -99,7 +100,7 @@ const DashboardPage: React.FC = () => {
           },
           {
             name: "Monthly Revenue",
-            value: `$${stats.monthlyRevenue.toLocaleString()}`,
+            value: formatPesoWhole(stats.monthlyRevenue),
             icon: ChartBarIcon,
             color: "bg-yellow-500",
           },
@@ -348,7 +349,7 @@ const DashboardPage: React.FC = () => {
                         <p className="text-sm text-gray-500">
                           Payment of{" "}
                           <span className="font-medium text-gray-900">
-                            $450.00
+                            ₱45,000.00
                           </span>{" "}
                           received from John Doe
                         </p>

@@ -61,14 +61,43 @@ export const getAllVehicles = asyncHandler(
 // Get available vehicles
 export const getAvailableVehicles = asyncHandler(
   async (req: IAuthRequest, res: Response, next: NextFunction) => {
-    const vehicles = await Vehicle.find({ status: VehicleStatus.AVAILABLE })
+    const page = parseInt(req.query.page as string) || 1;
+    const limit = parseInt(req.query.limit as string) || 10;
+    const skip = (page - 1) * limit;
+    const search = req.query.search as string;
+    const sortBy = (req.query.sort as string) || "-createdAt";
+
+    // Build query - only get available vehicles
+    const query: any = { status: VehicleStatus.AVAILABLE };
+
+    if (search) {
+      query.$or = [
+        { make: { $regex: search, $options: "i" } },
+        { vehicleModel: { $regex: search, $options: "i" } },
+        { vin: { $regex: search, $options: "i" } },
+        { color: { $regex: search, $options: "i" } },
+      ];
+    }
+
+    const total = await Vehicle.countDocuments(query);
+    const vehicles = await Vehicle.find(query)
       .populate("createdBy", "firstName lastName")
-      .sort("-createdAt");
+      .sort(sortBy)
+      .skip(skip)
+      .limit(limit);
 
     const response: IApiResponse = {
       success: true,
       message: "Available vehicles retrieved successfully",
-      data: { vehicles },
+      data: {
+        vehicles,
+        pagination: {
+          page,
+          limit,
+          total,
+          pages: Math.ceil(total / limit),
+        },
+      },
     };
 
     res.status(200).json(response);

@@ -135,8 +135,8 @@ const seedDatabase = async () => {
           color: "Silver",
           mileage: 15000,
           condition: "excellent",
-          purchasePrice: 28000,
-          leasePrice: 32000,
+          purchasePrice: 1580000, // ~28k USD to PHP
+          leasePrice: 1800000, // ~32k USD to PHP
           status: VehicleStatus.AVAILABLE,
           features: ["Bluetooth", "Backup Camera", "Cruise Control"],
           description:
@@ -153,8 +153,8 @@ const seedDatabase = async () => {
           color: "Blue",
           mileage: 8000,
           condition: "excellent",
-          purchasePrice: 32000,
-          leasePrice: 36000,
+          purchasePrice: 1800000, // ~32k USD to PHP
+          leasePrice: 2030000, // ~36k USD to PHP
           status: VehicleStatus.AVAILABLE,
           features: ["AWD", "Sunroof", "Apple CarPlay", "Android Auto"],
           description:
@@ -171,8 +171,8 @@ const seedDatabase = async () => {
           color: "Red",
           mileage: 25000,
           condition: "good",
-          purchasePrice: 35000,
-          leasePrice: 40000,
+          purchasePrice: 1970000, // ~35k USD to PHP
+          leasePrice: 2250000, // ~40k USD to PHP
           status: VehicleStatus.AVAILABLE,
           features: ["4WD", "Towing Package", "Bed Liner"],
           description: "Powerful pickup truck ideal for work and recreation.",
@@ -188,8 +188,8 @@ const seedDatabase = async () => {
           color: "White",
           mileage: 12000,
           condition: "excellent",
-          purchasePrice: 26000,
-          leasePrice: 30000,
+          purchasePrice: 1460000, // ~26k USD to PHP
+          leasePrice: 1690000, // ~30k USD to PHP
           status: VehicleStatus.LEASED,
           features: ["Navigation", "Heated Seats", "Remote Start"],
           description: "Comfortable sedan with advanced technology features.",
@@ -205,8 +205,8 @@ const seedDatabase = async () => {
           color: "Black",
           mileage: 5000,
           condition: "excellent",
-          purchasePrice: 30000,
-          leasePrice: 34000,
+          purchasePrice: 1690000, // ~30k USD to PHP
+          leasePrice: 1920000, // ~34k USD to PHP
           status: VehicleStatus.MAINTENANCE,
           features: ["Leather Seats", "Panoramic Sunroof", "Wireless Charging"],
           description:
